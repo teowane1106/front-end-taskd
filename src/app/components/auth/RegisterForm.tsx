@@ -1,0 +1,1 @@
+/*Formumlaire complet d'inscription pour l'utilisateur*/

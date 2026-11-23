@@ -1,0 +1,1 @@
+/*Vérifie si l'utilisateur est connecté avant d'afficher une page*/               
