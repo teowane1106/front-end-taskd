@@ -1,5 +1,7 @@
+/* On charge Tailwind, la boîte à outils pour les styles. */
 @import "tailwindcss";
 
+/* Les couleurs de base de la page. */
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -10,8 +12,22 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Tokens ajoutés d'après la maquette Figma (évite les valeurs arbitraires en dur). */
+  --color-brand: #008fe3;
+  --color-brand-dark: #002840;
+  --color-ink: #001029;
+  --color-ink-soft: #212135;
+  --color-mist: #edf8ff;
+  --color-success: #58b95a;
+  --color-sun: #fed601;
+  --color-surface-muted: #f2f2f2;
+
+  /* Contour des champs de formulaire (maquette inscription). */
+  --color-field-border: #dfdfdf;
 }
 
+/* Couleurs de rechange si le téléphone est en mode sombre. */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -19,6 +35,7 @@
   }
 }
 
+/* Le style du texte et du fond pour tout le site. */
 body {
   background: var(--background);
   color: var(--foreground);
