@@ -2,7 +2,7 @@ import Button from "@/components/ui/button";
 
 export default function RoleCallout() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-brand bg-mist px-6 py-10 sm:px-10 lg:flex-row lg:items-center">
         <div className="max-w-2xl">
           <h2 className="text-2xl font-bold leading-tight text-ink sm:text-3xl">

@@ -5,7 +5,7 @@ import Button from "@/components/ui/button";
 export default function CallToAction() {
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-2xl bg-ink px-6 py-14 sm:px-12 lg:px-16">
+      <div className="relative overflow-hidden rounded-2xl bg-ink px-5 py-10 sm:px-12 sm:py-14 lg:px-16">
         <div className="absolute inset-0">
           <Image
             src="/images/hero-background.jpg"

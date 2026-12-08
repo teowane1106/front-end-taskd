@@ -1,4 +1,5 @@
 import HeroSection from "@/components/features/home/HeroSection";
+import PartnerLogos from "@/components/features/home/PartnerLogos";
 import SplitSection from "@/components/features/home/SplitSection";
 import FeatureList from "@/components/features/home/FeatureList";
 import CheckList from "@/components/features/home/CheckList";
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <main className="bg-white">
       <HeroSection />
+      <PartnerLogos />
 
       <SplitSection
         id="pourquoi-taskd"
