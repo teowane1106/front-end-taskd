@@ -1,9 +1,20 @@
-// Page provisoire : Détail du candidat (délégueur).
-export default async function Page({
+import AuthPageShell from "@/components/layout/AuthPageShell";
+import PosterProfileContent from "@/components/features/offers/PosterProfileContent";
+
+export const instant = false;
+
+// Profil d'un postulant vu par le délégueur.
+export default async function CandidateProfilePage({
   params,
 }: {
   params: Promise<{ offerId: string; candidateId: string }>;
 }) {
-  void params;
-  return <h1>Détail du candidat (délégueur)</h1>;
+  const { offerId, candidateId } = await params;
+  void offerId;
+
+  return (
+    <AuthPageShell activeLabel="Mes offres">
+      <PosterProfileContent candidateId={candidateId} />
+    </AuthPageShell>
+  );
 }
