@@ -1,7 +1,12 @@
 import Link from "next/link";
 
-// Les trois façons de montrer un bouton.
-type ButtonVariant = "primary" | "outlineLight" | "outlineDark";
+// Les façons de montrer un bouton.
+type ButtonVariant =
+  | "primary"
+  | "outlineLight"
+  | "outlineDark"
+  | "outlineBlue"
+  | "dark";
 // Les deux tailles possibles.
 type ButtonSize = "md" | "lg";
 
@@ -13,6 +18,7 @@ interface ButtonProps {
   type?: "button" | "submit";
   disabled?: boolean;
   className?: string;
+  onClick?: () => void;
 }
 
 // Les classes communes à tous les boutons.
@@ -23,7 +29,9 @@ const baseClasses =
 const variantClasses: Record<ButtonVariant, string> = {
   primary: "bg-brand text-white hover:bg-brand-dark",
   outlineLight: "border border-white text-white hover:bg-white hover:text-ink",
-  outlineDark: "border border-ink text-ink hover:border-brand hover:text-brand",
+  outlineDark: "border border-ink text-ink hover:border-primary hover:text-primary",
+  outlineBlue: "border border-primary bg-white text-primary hover:bg-surface-blue",
+  dark: "bg-navy text-white hover:bg-brand-dark",
 };
 
 // Une taille par option.
@@ -41,6 +49,7 @@ export default function Button({
   type = "button",
   disabled = false,
   className = "",
+  onClick,
 }: ButtonProps) {
   // On assemble les classes une seule fois.
   const classes = [baseClasses, variantClasses[variant], sizeClasses[size], className]
@@ -58,7 +67,7 @@ export default function Button({
 
   // Sinon, on affiche un vrai bouton.
   return (
-    <button type={type} disabled={disabled} className={classes}>
+    <button type={type} disabled={disabled} onClick={onClick} className={classes}>
       {children}
     </button>
   );

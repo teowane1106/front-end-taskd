@@ -25,6 +25,24 @@
 
   /* Contour des champs de formulaire (maquette inscription). */
   --color-field-border: #dfdfdf;
+
+  /* Tokens du blueprint : mêmes couleurs, noms plus génériques. */
+  --color-primary: #008fe3;
+  --color-navy: #001029;
+  --color-text: #202124;
+  --color-muted: #777777;
+  --color-surface: #ffffff;
+  --color-surface-blue: #edf8ff;
+  --color-warning: #f6c900;
+  --color-danger: #f04f46;
+
+  /* Grandes largeurs et espacements du blueprint. */
+  --max-width-page: 1360px;
+  --spacing-gutter: clamp(20px, 3vw, 48px);
+  --color-border: #d7e3ea;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
 }
 
 /* Couleurs de rechange si le téléphone est en mode sombre. */
@@ -39,5 +57,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }

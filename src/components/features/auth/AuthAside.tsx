@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import TaskdLogo from "@/components/ui/taskd-logo";
 
 // Les textes et l'image reçus depuis la page.
 interface AuthAsideProps {
@@ -10,7 +11,7 @@ interface AuthAsideProps {
   imageHeight?: number;
 }
 
-// La colonne de gauche : retour, titre, texte et image.
+// La colonne de gauche : logo, retour, titre, texte et image.
 export default function AuthAside({
   title,
   description,
@@ -20,10 +21,15 @@ export default function AuthAside({
 }: AuthAsideProps) {
   return (
     <section className="flex flex-col items-start">
+      {/* Logo TaskD (référence SVG). */}
+      <Link href="/" aria-label="TaskD, retour à l'accueil" className="mb-5 text-primary">
+        <TaskdLogo className="h-7 w-auto" />
+      </Link>
+
       {/* Le lien "Retour" ramène à l'accueil. */}
       <Link
         href="/"
-        className="inline-flex items-center gap-2 text-sm text-ink transition-colors hover:text-brand focus-visible:text-brand"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-brand focus-visible:text-brand"
       >
         <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-5 w-5">
           <path
@@ -40,14 +46,17 @@ export default function AuthAside({
       <h1 className="mt-8 text-3xl font-bold text-ink sm:text-4xl">{title}</h1>
       <p className="mt-3 max-w-md text-base text-ink-soft">{description}</p>
 
-      {/* La hauteur change selon l'image choisie. */}
-      <Image
-        src={imageSrc}
-        alt={imageAlt}
-        width={590}
-        height={imageHeight}
-        className="mt-8 w-full max-w-xl"
-      />
+      {/* La hauteur change selon l'image choisie. Masquée sur très petit écran pour prioriser le formulaire. */}
+      <div className="mt-8 hidden w-full max-w-xl sm:block">
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          width={590}
+          height={imageHeight}
+          priority
+          className="h-auto w-full"
+        />
+      </div>
     </section>
   );
 }
