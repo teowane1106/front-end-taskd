@@ -1,4 +1,6 @@
-// Page provisoire : Profil (collaborateur).
-export default function Page() {
-  return <h1>Profil (collaborateur)</h1>;
+import CreateProfileContent from "@/components/features/onboarding/CreateProfileContent";
+
+// Page provisoire : création de profil.
+export default function CreateProfilePage() {
+  return <CreateProfileContent />;
 }

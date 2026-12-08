@@ -1,4 +1,6 @@
-// Page provisoire : CV (collaborateur).
-export default function Page() {
-  return <h1>CV (collaborateur)</h1>;
+import CreateCvContent from "@/components/features/onboarding/CreateCvContent";
+
+// Page provisoire : création de CV.
+export default function CreateCvPage() {
+  return <CreateCvContent />;
 }
