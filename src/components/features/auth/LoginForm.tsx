@@ -1,33 +1,120 @@
+
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import AuthField from "./AuthField";
 import { loginFields } from "./loginContent";
+import { apiFetch } from "@/lib/api";
 
-// Le formulaire de connexion.
+// Formulaire de connexion connecté au backend.
 export default function LoginForm() {
-  // On empêche la page de se recharger quand on clique.
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  async function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
+
+    setError("");
+    setSuccess("");
+
+    const formData = new FormData(event.currentTarget);
+
+    // Récupération des valeurs du formulaire.
+    const identifier = formData.get("identifiant");
+    const password = formData.get("motDePasse");
+
+    if (
+      typeof identifier !== "string" ||
+      typeof password !== "string"
+    ) {
+      setError("Veuillez remplir les champs correctement.");
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      // Envoi des données au backend NestJS.
+      const response = await apiFetch("/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          identifier,
+          password,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        sessionToken?: string;
+        message?: string | string[];
+      };
+
+      if (!response.ok) {
+        throw new Error(
+          Array.isArray(data.message)
+            ? data.message.join(", ")
+            : data.message || "Identifiants incorrects."
+        );
+      }
+
+      if (!data.sessionToken) {
+        throw new Error(
+          "Le serveur n'a pas retourné de jeton de session."
+        );
+      }
+
+      // Conservation du jeton pour la session actuelle.
+      sessionStorage.setItem("sessionToken", data.sessionToken);
+
+      setSuccess("Connexion réussie !");
+
+      // La redirection sera ajoutée après vérification
+      // de la page d'accueil réservée aux utilisateurs connectés.
+
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Une erreur est survenue."
+      );
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
     <Card>
       <form onSubmit={handleSubmit} className="grid gap-8">
-        {/* Un champ pour chaque ligne du tableau. */}
         {loginFields.map((field) => (
           <AuthField key={field.id} field={field} />
         ))}
 
+        {error && (
+          <p className="text-sm text-red-600" role="alert">
+            {error}
+          </p>
+        )}
+
+        {success && (
+          <p className="text-sm text-green-600" role="status">
+            {success}
+          </p>
+        )}
+
         <div>
           <Button type="submit" variant="primary" size="lg">
-            Se connecter
+            {isLoading ? "Connexion en cours..." : "Se connecter"}
           </Button>
         </div>
 
-        {/* Le lien vers l'inscription. */}
         <p className="text-sm text-ink-soft">
           Pas encore inscrit ?{" "}
           <Link
@@ -41,3 +128,4 @@ export default function LoginForm() {
     </Card>
   );
 }
+

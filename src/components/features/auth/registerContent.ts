@@ -4,7 +4,7 @@ import type { AuthFieldData } from "./authContent";
 export const registerFields: AuthFieldData[] = [
   {
     id: "nom",
-    name: "nom",
+    name: "last_name",
     label: "Nom",
     type: "text",
     placeholder: "Entrez votre nom",
@@ -12,8 +12,8 @@ export const registerFields: AuthFieldData[] = [
     layout: "half",
   },
   {
-    id: "prenoms",
-    name: "prenoms",
+    id: "first_name",
+    name: "first_name",
     label: "Prénoms",
     type: "text",
     placeholder: "Entrez votre prénom",
@@ -22,7 +22,7 @@ export const registerFields: AuthFieldData[] = [
   },
   {
     id: "telephone",
-    name: "telephone",
+    name: "phone_number",
     label: "Téléphone",
     type: "tel",
     placeholder: "Renseignez votre numéro de téléphone",
@@ -49,7 +49,7 @@ export const registerFields: AuthFieldData[] = [
   },
   {
     id: "mot-de-passe",
-    name: "motDePasse",
+    name: "password",
     label: "Mot de passe",
     type: "password",
     placeholder: "Renseignez votre mot de passe",
