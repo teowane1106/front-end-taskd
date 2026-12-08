@@ -1,9 +1,20 @@
-// Page provisoire : Score du test (collaborateur).
-export default async function Page({
+import AuthPageShell from "@/components/layout/AuthPageShell";
+import QuizResultContent from "@/components/features/quiz/QuizResultContent";
+
+export const instant = false;
+
+// Résultat de quiz.
+export default async function QuizResultPage({
   params,
 }: {
   params: Promise<{ testId: string }>;
 }) {
-  void params;
-  return <h1>Score du test (collaborateur)</h1>;
+  const { testId } = await params;
+  void testId;
+
+  return (
+    <AuthPageShell activeLabel="Mes tests" variant="quiz" background="white">
+      <QuizResultContent />
+    </AuthPageShell>
+  );
 }
