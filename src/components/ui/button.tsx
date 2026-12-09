@@ -6,7 +6,8 @@ type ButtonVariant =
   | "outlineLight"
   | "outlineDark"
   | "outlineBlue"
-  | "dark";
+  | "dark"
+  | "steel";
 // Les deux tailles possibles.
 type ButtonSize = "md" | "lg";
 
@@ -32,6 +33,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   outlineDark: "border border-ink text-ink hover:border-primary hover:text-primary",
   outlineBlue: "border border-primary bg-white text-primary hover:bg-surface-blue",
   dark: "bg-navy text-white hover:bg-brand-dark",
+  steel: "bg-steel text-white hover:bg-brand-dark",
 };
 
 // Une taille par option.

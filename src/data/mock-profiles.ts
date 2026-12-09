@@ -19,6 +19,9 @@ export interface MockApplicant {
   description: string;
   score: number;
   avatar: string;
+  // Coordonnées affichées uniquement sur la fiche détaillée.
+  email?: string;
+  phone?: string;
 }
 
 export const applicants: MockApplicant[] = [
@@ -76,6 +79,8 @@ export const applicants: MockApplicant[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Adipiscing at convallis justo, pellentesque aliquet. Ipsum dolor sit amet,",
     score: 65,
     avatar: "/assets/portraits/avatar-man-04.png",
+    email: "jimhessanon@gmail.com",
+    phone: "+229 61000000",
   },
   {
     id: "dasilva-elene-2",
@@ -87,5 +92,123 @@ export const applicants: MockApplicant[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Adipiscing at convallis justo, pellentesque aliquet. Ipsum dolor sit amet,",
     score: 65,
     avatar: "/assets/portraits/portrait-woman-02.png",
+  },
+];
+
+// Un avis laissé par un client après une tâche.
+export interface MockApplicantReview {
+  id: string;
+  name: string;
+  role: string;
+  avatar: string;
+  rating: number; // note sur 5
+  date: string;
+  comment: string;
+}
+
+// Une ligne du portfolio (expérience professionnelle ou formation).
+export interface MockTimelineItem {
+  id: string;
+  title: string; // entreprise ou école
+  subtitle: string; // poste ou diplôme
+  period: string;
+}
+
+// Une statistique affichée sous le profil.
+export interface MockApplicantStat {
+  id: string;
+  value: number;
+  label: string;
+  tone: "mint" | "cream" | "peach";
+}
+
+export const applicantStats: MockApplicantStat[] = [
+  { id: "tasks", value: 45, label: "Tâches réalisées", tone: "mint" },
+  { id: "recommendations", value: 45, label: "Recommandations", tone: "cream" },
+  { id: "hours", value: 45, label: "Heures de travail", tone: "peach" },
+];
+
+export const applicantReviews: MockApplicantReview[] = [
+  {
+    id: "review-1",
+    name: "GADO Renée",
+    role: "Expert en cybersécurité",
+    avatar: "/assets/portraits/avatar-woman-01.png",
+    rating: 4,
+    date: "Aujourd'hui, 09:27",
+    comment:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ac augue ut adipiscing est magna turpis praesent volutpat volutpat.",
+  },
+  {
+    id: "review-2",
+    name: "ADAMA Traoré",
+    role: "DG de la banque TANGC",
+    avatar: "/assets/portraits/avatar-man-01.png",
+    rating: 5,
+    date: "Aujourd'hui, 09:27",
+    comment:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ac augue ut adipiscing est magna turpis praesent volutpat volutpat.",
+  },
+  {
+    id: "review-3",
+    name: "AISSATOU Tama",
+    role: "Assistante clientèle",
+    avatar: "/assets/portraits/portrait-woman-02.png",
+    rating: 4,
+    date: "Aujourd'hui, 09:27",
+    comment:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ac augue ut adipiscing est magna turpis praesent volutpat volutpat.",
+  },
+  {
+    id: "review-4",
+    name: "ADAMA Traoré",
+    role: "DG de la banque TANGC",
+    avatar: "/assets/portraits/avatar-man-02.png",
+    rating: 4,
+    date: "Aujourd'hui, 09:27",
+    comment:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ac augue ut adipiscing est magna turpis praesent volutpat volutpat.",
+  },
+];
+
+export const applicantExperiences: MockTimelineItem[] = [
+  {
+    id: "experience-1",
+    title: "JFRH Enterprise",
+    subtitle: "Expert en cybersécurité",
+    period: "Septembre 2017 - Aujourd'hui",
+  },
+  {
+    id: "experience-2",
+    title: "JFRH Enterprise",
+    subtitle: "Expert en cybersécurité",
+    period: "Septembre 2017 - Aujourd'hui",
+  },
+  {
+    id: "experience-3",
+    title: "JFRH Enterprise",
+    subtitle: "Expert en cybersécurité",
+    period: "Septembre 2017 - Aujourd'hui",
+  },
+];
+
+export const applicantFormations: MockTimelineItem[] = [
+  {
+    id: "formation-1",
+    title: "École polytechnique d'Abomey-Calavi",
+    subtitle: "Diplôme d'ingénieur informatique",
+    period: "Septembre 2017 - Aujourd'hui",
+  },
+  {
+    id: "formation-2",
+    title: "École secondaire Les Rois",
+    subtitle: "Obtention du Baccalauréat",
+    period: "Septembre 2017 - Aujourd'hui",
+  },
+  {
+    id: "formation-3",
+    title: "JFRH Enterprise",
+    subtitle: "Expert en cybersécurité",
+    period: "Septembre 2017 - Aujourd'hui",
   },
 ];

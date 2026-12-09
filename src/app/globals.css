@@ -43,6 +43,23 @@
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
+
+  /* Couleurs ajoutées d'après la maquette « profil postulant ». */
+  --color-steel: #1e5b7e;
+  --color-gold: #fab917;
+  --color-border-soft: #dedede;
+  --color-sun-soft: #fffae6;
+  --color-mint-soft: #edfaf2;
+  --color-mint-strong: #8dcaa5;
+  --color-cream-soft: #fdf5e1;
+  --color-sun-strong: #face62;
+  --color-peach-soft: #fff3ea;
+  --color-peach-strong: #ffb77c;
+
+  /* Rayons de la maquette « profil postulant ». */
+  --radius-card: 18px;
+  --radius-tile: 10px;
+  --radius-button: 8px;
 }
 
 /* Couleurs de rechange si le téléphone est en mode sombre. */

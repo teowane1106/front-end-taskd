@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import AuthField from "./AuthField";
@@ -11,6 +12,8 @@ import { apiFetch } from "@/lib/api";
 
 // Formulaire de connexion connecté au backend.
 export default function LoginForm() {
+  const router = useRouter();
+
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -55,6 +58,7 @@ export default function LoginForm() {
       const data = (await response.json().catch(() => ({}))) as {
         sessionToken?: string;
         message?: string | string[];
+        user?: { account_type?: "collaborator" | "delegator" };
       };
 
       if (!response.ok) {
@@ -76,8 +80,12 @@ export default function LoginForm() {
 
       setSuccess("Connexion réussie !");
 
-      // La redirection sera ajoutée après vérification
-      // de la page d'accueil réservée aux utilisateurs connectés.
+      // Chaque rôle retrouve son espace une fois connecté.
+      router.push(
+        data.user?.account_type === "collaborator"
+          ? "/collaborateur/profil"
+          : "/delegueur/offres"
+      );
 
     } catch (err) {
       setError(
