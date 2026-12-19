@@ -56,4 +56,5 @@ export const registerFields: AuthFieldData[] = [
     autoComplete: "new-password",
     layout: "full",
   },
+  
 ];

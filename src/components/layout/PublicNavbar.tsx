@@ -11,12 +11,13 @@ const navigation = [
 
 interface PublicNavbarProps {
   active?: string;
+  className?: string;
 }
 
 // Le menu affiché en haut des pages publiques.
-export default function PublicNavbar({ active }: PublicNavbarProps) {
+export default function PublicNavbar({ active, className }: PublicNavbarProps) {
   return (
-    <header className="w-full bg-white">
+    <header className={`w-full ${className ?? "bg-white"}`}>
       <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-[48px]">
         {/* Le logo ramène à la page d'accueil. */}
         <Link href="/" aria-label="TaskD, retour à l'accueil" className="shrink-0 text-primary">

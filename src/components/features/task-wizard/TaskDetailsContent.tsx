@@ -1,13 +1,11 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
 import Icon from "@/components/ui/icon";
+import WizardActions from "./WizardActions";
 
 // Le contenu de l'étape Tâches.
 export default function TaskDetailsContent() {
   return (
-    <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+    <div className="grid gap-8 lg:grid-cols-2">
       <div className="overflow-hidden rounded-2xl">
         <Image
           src="/assets/photos/business-colleagues-reviewing-tablet.png"
@@ -55,12 +53,7 @@ export default function TaskDetailsContent() {
           </div>
         </div>
 
-        <Link
-          href="/delegueur/offres/nouvelle/pieces-jointes"
-          className="inline-flex rounded-md bg-primary px-8 py-3 text-sm font-medium text-white hover:bg-brand-dark"
-        >
-          Suivant
-        </Link>
+        <WizardActions nextHref="/delegueur/offres/nouvelle/pieces-jointes" align="start" />
       </div>
     </div>
   );

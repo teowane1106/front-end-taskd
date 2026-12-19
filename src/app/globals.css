@@ -60,6 +60,15 @@
   --radius-card: 18px;
   --radius-tile: 10px;
   --radius-button: 8px;
+
+  /* Assistant de délégation : ces teintes n'existaient pas encore. */
+  --color-canvas: #f6f7f9;
+  --color-dropzone: #fbf9f4;
+  --color-mint: #5fc7a6;
+  --color-mint-pale: #d7f5ea;
+  --color-portrait: #2f9cf4;
+  --color-track: #e4e9ed;
+  --color-step-idle: #c5ced4;
 }
 
 /* Couleurs de rechange si le téléphone est en mode sombre. */

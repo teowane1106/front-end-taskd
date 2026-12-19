@@ -15,7 +15,7 @@ export default function Footer() {
   return (
     <footer className="bg-navy text-white">
       <div className="mx-auto max-w-[1360px] px-[clamp(20px,3vw,48px)] py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Le logo et les réseaux sociaux. */}
           <div>
             <Image
@@ -55,18 +55,20 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+
+          <div>
+            <h2 className="text-base font-semibold">Partenaires</h2>
+            <ul className="mt-5 space-y-3 text-sm text-white/70">
+              {footerPartners.map((partner) => (
+                <li key={partner}>{partner}</li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        {/* Les partenaires et la ligne de copyright. */}
-        <div className="mt-12 border-t border-white/20 pt-8">
-          <h2 className="text-base font-semibold">Partenaires</h2>
-          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/70">
-            {footerPartners.map((partner) => (
-              <li key={partner}>{partner}</li>
-            ))}
-          </ul>
-          <p className="mt-8 text-sm text-white/50">Student, Copyright 2022 - Tout droits réservés</p>
-        </div>
+        <p className="mt-12 border-t border-white/20 pt-6 text-center text-sm text-white/50">
+          Student, Copyright 2022 - Tout droits réservés
+        </p>
       </div>
     </footer>
   );

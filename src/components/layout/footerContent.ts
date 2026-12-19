@@ -11,7 +11,7 @@ export interface FooterColumn {
   links: FooterLink[];
 }
 
-// Les trois colonnes de liens du pied de page.
+// Les colonnes de liens du pied de page. Les partenaires sont à part.
 export const footerColumns: FooterColumn[] = [
   {
     id: "about",
@@ -29,13 +29,9 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: "Confidentialité et sécurité", href: "/confidentialite" },
       { label: "Conditions d'utilisations", href: "/cgu" },
+      { label: "Informations supplémentaires", href: "/offres" },
       { label: "Devis d'echange", href: "/cgu" },
     ],
-  },
-  {
-    id: "more",
-    title: "Informations supplémentaires",
-    links: [{ label: "Trouver une tâche", href: "/offres" }],
   },
 ];
 

@@ -1,5 +1,5 @@
 // Les sortes de champs que l'on peut afficher.
-export type AuthFieldType = "text" | "email" | "tel" | "password";
+export type AuthFieldType = "text" | "email" | "tel" | "password" ;
 
 // La description d'un champ de formulaire.
 export interface AuthFieldData {

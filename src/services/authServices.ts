@@ -26,17 +26,7 @@ export async function register(data: RegisterData) {
   });
 
   if (!response.ok) {
-    let message = "L'inscription a échoué.";
-
-  try {
-    const errorBody = await response.json();
-    console.error("Réponse du backend :", response.status, errorBody);
-    message = errorBody.message ?? errorBody.detail ?? message;
-  } catch {
-    console.error("Réponse du backend :", response.status);
-  }
-
-  throw new Error(message);
+    throw new Error("L'inscription a échoué.");
   }
 
   return response.json();
