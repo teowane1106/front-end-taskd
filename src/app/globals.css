@@ -62,13 +62,25 @@
   --radius-button: 8px;
 
   /* Assistant de délégation : ces teintes n'existaient pas encore. */
-  --color-canvas: #f6f7f9;
+  --color-canvas: #fafafa;
   --color-dropzone: #fbf9f4;
   --color-mint: #5fc7a6;
   --color-mint-pale: #d7f5ea;
   --color-portrait: #2f9cf4;
   --color-track: #e4e9ed;
   --color-step-idle: #c5ced4;
+
+  /* Maquettes 5/8/2/6 : couleurs relevées une par une dans les SVG. */
+  --color-title: #292929;
+  --color-copy: #727272;
+  --color-line: #cecece;
+  --color-select: #474747;
+  --color-step-done: #b4d9b4;
+  --color-step-line: #939393;
+  --color-step-future: #dadada;
+  --color-progress-soft: #efefef;
+  --color-file-meta: #9f9f9f;
+  --color-image-backdrop: #c4c4c4;
 }
 
 /* Couleurs de rechange si le téléphone est en mode sombre. */

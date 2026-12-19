@@ -6,8 +6,8 @@ export type WizardStepLabel = (typeof labels)[number];
 
 export const wizardTitles = {
   task: "Déchargez vous de vos tâches et confier les à des collaborateurs",
-  attachments:
-    "Faites parvenir des pièces\njointes nécessaires à votre\ncollaborateur",
+  // La maquette 6 coupe après « pièces » et écrit « nécéssaires ».
+  attachments: "Faites parvenir des pièces\njointes nécéssaires à votre collaborateur",
   skills: "Trouvez le bon collaborateur\nqu’il vous faut !",
   tests:
     "Jauger le niveau de vos futurs\ncollaborateurs pour faire le bon\nchoix !",

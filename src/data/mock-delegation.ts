@@ -7,7 +7,7 @@ export interface AttachmentItem {
   size: string;
   image: string;
   // Classe Tailwind de largeur : on évite un style inline.
-  progressClass: "w-3/4" | "w-4/5" | "w-11/12" | "w-full";
+  progressClass: "w-2/3" | "w-3/4" | "w-4/5" | "w-11/12" | "w-full";
 }
 
 export interface TestAnswer {
@@ -24,27 +24,38 @@ export interface TestQuestion {
   answers: TestAnswer[];
 }
 
+// Valeurs de la maquette 8 : nom de l'offre et fourchette de budget.
+export const offerSample = {
+  name: "Conception de site Web",
+  currency: "XOF",
+  minBudget: "30000",
+  maxBudget: "60000",
+} as const;
+
+// Formats annoncés sous la zone de dépôt de la maquette 6.
+export const attachmentFormats = "format: jpg, png, pdf, docx, ppt";
+
 export const initialAttachments: AttachmentItem[] = [
   {
     id: "file-1",
-    name: "Container de contenu.jpg",
+    name: "Container de conenu.jpg",
     size: "30 mo",
     image: "/assets/photos/food-bowl-photo.png",
-    progressClass: "w-3/4",
+    progressClass: "w-2/3",
   },
   {
     id: "file-2",
-    name: "Container de contenu.jpg",
+    name: "Container de conenu.jpg",
     size: "30 mo",
     image: "/assets/photos/pancakes-food-photo.png",
-    progressClass: "w-4/5",
+    progressClass: "w-2/3",
   },
   {
     id: "file-3",
-    name: "Container de contenu.jpg",
+    name: "Container de conenu.jpg",
     size: "30 mo",
     image: "/assets/photos/ice-cream-photo.png",
-    progressClass: "w-11/12",
+    progressClass: "w-2/3",
   },
 ];
 

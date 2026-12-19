@@ -2,12 +2,13 @@
 
 import { useRef, useState, type DragEvent } from "react";
 import Button from "@/components/ui/button";
+import { attachmentFormats } from "@/data/mock-delegation";
 
 interface FileDropzoneProps {
   onAdd: (files: FileList) => void;
 }
 
-// La zone « glisser-déposer » de l'étape Pièces jointes.
+// La zone de dépôt de la maquette 6 : texte centré, séparateur OU, bouton.
 export default function FileDropzone({ onAdd }: FileDropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -26,21 +27,22 @@ export default function FileDropzone({ onAdd }: FileDropzoneProps) {
       }}
       onDragLeave={() => setIsDragging(false)}
       onDrop={handleDrop}
-      className={`flex min-h-96 flex-col items-center justify-center rounded-card border-2 border-dashed p-6 text-center sm:p-10 ${
-        isDragging ? "border-primary bg-surface-blue" : "border-border bg-dropzone"
+      className={`flex min-h-96 flex-col items-center justify-center p-6 text-center ${
+        isDragging ? "rounded-card bg-surface-blue" : ""
       }`}
     >
-      <p className="text-xl font-bold leading-tight text-navy sm:text-2xl">
-        Glisser déposer les
-        <br />
-        images et/ou documents
+      <p className="text-xl font-extrabold leading-tight text-title sm:text-2xl lg:text-3xl">
+        Glisser déposer les images et/ou documents
       </p>
-      <p className="mt-6 text-sm text-muted">format: jpg, png, pdf, docx, ppt</p>
-      <div className="my-8 flex w-full items-center gap-4 text-sm uppercase text-muted">
-        <span className="h-px flex-1 bg-border" />
-        ou
-        <span className="h-px flex-1 bg-border" />
+      <p className="mt-4 text-base text-title sm:text-lg">{attachmentFormats}</p>
+
+      <div className="my-6 flex w-full items-center gap-4 text-base font-semibold text-title">
+        <span className="h-px flex-1 bg-line" />
+        {/* Fond blanc : la maquette dessine un petit cadre derrière OU. */}
+        <span className="bg-white px-2">OU</span>
+        <span className="h-px flex-1 bg-line" />
       </div>
+
       <input
         ref={inputRef}
         type="file"
@@ -52,7 +54,7 @@ export default function FileDropzone({ onAdd }: FileDropzoneProps) {
           event.target.value = "";
         }}
       />
-      <Button onClick={() => inputRef.current?.click()} className="w-full max-w-xs">
+      <Button onClick={() => inputRef.current?.click()} className="w-full max-w-sm">
         Ajouter un fichier
       </Button>
     </div>

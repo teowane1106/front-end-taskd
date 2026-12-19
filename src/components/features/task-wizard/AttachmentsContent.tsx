@@ -38,8 +38,9 @@ export default function AttachmentsContent() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <FileDropzone onAdd={addFiles} />
-      <div className="flex flex-col gap-4">
-        <ul className="max-h-96 space-y-3 overflow-y-auto pr-1">
+      <div className="flex flex-col gap-6">
+        {/* La liste défile toute seule, comme sur la maquette 6. */}
+        <ul className="max-h-120 space-y-4 overflow-y-auto pr-2">
           {files.length === 0 ? (
             <li className="rounded-xl bg-surface-muted p-4 text-sm text-muted">
               Aucun fichier pour le moment.
@@ -56,6 +57,7 @@ export default function AttachmentsContent() {
           previousHref="/delegueur/offres/nouvelle/tache"
           nextHref="/delegueur/offres/nouvelle/competences"
           align="end"
+          buttonClassName="w-full sm:w-64"
         />
       </div>
     </div>
