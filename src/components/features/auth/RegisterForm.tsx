@@ -59,6 +59,7 @@ export default function RegisterForm() {
 
       // Envoi des données au backend.
       const response = await register(userData);
+      
 
       console.log("Inscription réussie :", response);
 
