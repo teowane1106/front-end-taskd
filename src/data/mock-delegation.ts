@@ -32,6 +32,20 @@ export const offerSample = {
   maxBudget: "60000",
 } as const;
 
+// Textes d'exemple de la maquette 2, affichés en placeholders.
+export const taskSample = {
+  name: "Conception de site web",
+  description:
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nAc augue ut adipiscing est magna turpis praesent volutpat volutpat. Amet, id eget aenean viverra a pulvinar. Eu varius sed ut libero ut bibendum. Posuere non auctor scelerisque donec cursus turpis in gravida.",
+  deadline: "15 Janvier 2022",
+} as const;
+
+// Valeurs d'exemple du budget à l'étape compétences.
+export const budgetInputSample = {
+  min: "30000",
+  max: "60000",
+} as const;
+
 // Formats annoncés sous la zone de dépôt de la maquette 6.
 export const attachmentFormats = "format: jpg, png, pdf, docx, ppt";
 

@@ -4,13 +4,19 @@ import Image from "next/image";
 import { useState } from "react";
 import Button from "@/components/ui/button";
 import { offerSample } from "@/data/mock-delegation";
+import {
+  wizardFieldBaseClass,
+  wizardPrimaryFieldClass,
+} from "./wizardFieldClasses";
+
+const amountClass = `${wizardFieldBaseClass} h-12 flex-1 border border-line text-base font-semibold`;
 
 // Le formulaire de la maquette 8 : nom de l'offre et budget général.
 export default function CreateOfferContent() {
-  // Etat local : sera remplacé par une API quand le parcours sera branché.
-  const [name, setName] = useState<string>(offerSample.name);
-  const [minBudget, setMinBudget] = useState<string>(offerSample.minBudget);
-  const [maxBudget, setMaxBudget] = useState<string>(offerSample.maxBudget);
+  // Champs vides : les exemples de la maquette servent de placeholders.
+  const [name, setName] = useState<string>("");
+  const [minBudget, setMinBudget] = useState<string>("");
+  const [maxBudget, setMaxBudget] = useState<string>("");
 
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
@@ -21,8 +27,9 @@ export default function CreateOfferContent() {
         <input
           id="offer-name"
           value={name}
+          placeholder={offerSample.name}
           onChange={(event) => setName(event.target.value)}
-          className="mt-3 h-12 w-full rounded-md border border-primary px-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+          className={`mt-3 ${wizardPrimaryFieldClass}`}
         />
 
         <p className="mt-7 font-bold text-navy">Budget général</p>
@@ -34,17 +41,19 @@ export default function CreateOfferContent() {
           <input
             id="offer-min"
             value={minBudget}
+            placeholder={offerSample.minBudget}
             onChange={(event) => setMinBudget(event.target.value)}
             inputMode="numeric"
-            className="h-12 flex-1 rounded-md border border-line px-4 text-base font-semibold text-title focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className={amountClass}
           />
           <label htmlFor="offer-max" className="sr-only">Budget maximum</label>
           <input
             id="offer-max"
             value={maxBudget}
+            placeholder={offerSample.maxBudget}
             onChange={(event) => setMaxBudget(event.target.value)}
             inputMode="numeric"
-            className="h-12 flex-1 rounded-md border border-line px-4 text-base font-semibold text-title focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className={amountClass}
           />
         </div>
 

@@ -83,14 +83,6 @@
   --color-image-backdrop: #c4c4c4;
 }
 
-/* Couleurs de rechange si le téléphone est en mode sombre. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 /* Le style du texte et du fond pour tout le site. */
 body {
   background: var(--background);

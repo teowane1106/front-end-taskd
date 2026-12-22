@@ -57,6 +57,7 @@ export default function LoginForm() {
 
       const data = (await response.json().catch(() => ({}))) as {
         sessionToken?: string;
+        account_type?: "collaborator" | "delegator";
         message?: string | string[];
         user?: { account_type?: "collaborator" | "delegator" };
       };
@@ -78,13 +79,19 @@ export default function LoginForm() {
       // Conservation du jeton pour la session actuelle.
       sessionStorage.setItem("sessionToken", data.sessionToken);
 
+      // Le rôle vient de la réponse de connexion du backend.
+      const accountType = data.account_type ?? data.user?.account_type;
+      if (accountType !== "delegator" && accountType !== "collaborator") {
+        throw new Error("Le type de compte n'a pas été retourné par le serveur.");
+      }
+
       setSuccess("Connexion réussie !");
 
-      // Chaque rôle retrouve son espace une fois connecté.
+      // Le délégueur arrive directement sur « Mes offres ».
       router.push(
-        data.user?.account_type === "collaborator"
-          ? "/collaborateur/profil"
-          : "/delegueur/offres"
+        accountType === "delegator"
+          ? "/delegueur/offres"
+          : "/collaborateur/profil"
       );
 
     } catch (err) {
