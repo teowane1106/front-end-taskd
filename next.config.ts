@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Nécessaire au déploiement Docker (image légère : .next/standalone).
+  output: "standalone",
   experimental: {
     agentFeedback: true,
   },
