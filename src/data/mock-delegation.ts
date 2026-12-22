@@ -38,21 +38,21 @@ export const attachmentFormats = "format: jpg, png, pdf, docx, ppt";
 export const initialAttachments: AttachmentItem[] = [
   {
     id: "file-1",
-    name: "Container de conenu.jpg",
+    name: "Container de contenu.jpg",
     size: "30 mo",
     image: "/assets/photos/food-bowl-photo.png",
     progressClass: "w-2/3",
   },
   {
     id: "file-2",
-    name: "Container de conenu.jpg",
+    name: "Container de contenu.jpg",
     size: "30 mo",
     image: "/assets/photos/pancakes-food-photo.png",
     progressClass: "w-2/3",
   },
   {
     id: "file-3",
-    name: "Container de conenu.jpg",
+    name: "Container de contenu.jpg",
     size: "30 mo",
     image: "/assets/photos/ice-cream-photo.png",
     progressClass: "w-2/3",

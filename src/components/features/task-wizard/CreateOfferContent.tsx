@@ -25,8 +25,7 @@ export default function CreateOfferContent() {
           className="mt-3 h-12 w-full rounded-md border border-primary px-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
         />
 
-        {/* La maquette écrit « Budjet » : on garde son libellé tel quel. */}
-        <p className="mt-7 font-bold text-navy">Budjet général</p>
+        <p className="mt-7 font-bold text-navy">Budget général</p>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
           <span className="flex h-12 w-24 shrink-0 items-center justify-center rounded-md bg-select font-bold text-white">
             {offerSample.currency}
