@@ -9,6 +9,7 @@ import Card from "@/components/ui/card";
 import AuthField from "./AuthField";
 import { loginFields } from "./loginContent";
 import { apiFetch } from "@/lib/api";
+import { setSessionAccountType } from "@/lib/session";
 
 // Formulaire de connexion connecté au backend.
 export default function LoginForm() {
@@ -85,6 +86,7 @@ export default function LoginForm() {
         throw new Error("Le type de compte n'a pas été retourné par le serveur.");
       }
 
+      setSessionAccountType(accountType);
       setSuccess("Connexion réussie !");
 
       // Le délégueur arrive directement sur « Mes offres ».

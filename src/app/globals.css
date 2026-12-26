@@ -81,6 +81,10 @@
   --color-progress-soft: #efefef;
   --color-file-meta: #9f9f9f;
   --color-image-backdrop: #c4c4c4;
+
+  /* Maquette 26 (création de CV) : rayon des cartes et largeur du champ fonction. */
+  --radius-cv-card: 26px;
+  --max-width-cv-field: 616px;
 }
 
 /* Le style du texte et du fond pour tout le site. */

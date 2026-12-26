@@ -1,13 +1,12 @@
+import { getSessionToken } from "./session";
+
 // L'adresse du serveur vient du fichier .env.
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 // Le jeton de session est conservé par LoginForm pour l'onglet courant.
 function withSessionHeaders(options?: RequestInit): Headers {
   const headers = new Headers(options?.headers);
-  const token =
-    typeof window !== "undefined"
-      ? window.sessionStorage.getItem("sessionToken")
-      : null;
+  const token = getSessionToken();
 
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);

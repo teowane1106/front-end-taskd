@@ -13,8 +13,8 @@ export default function CreateProfileContent() {
   const [selectedId, setSelectedId] = useState<string>(profileOptions[0]?.id ?? "");
 
   function handleAddProfile(): void {
-    // Ouvre la page d'ajout de profil (contenu à créer depuis la prochaine maquette).
-    router.push("/collaborateur/profil/nouveau");
+    // Le bouton « Ajouter un profil » ouvre la création de CV (maquette 26).
+    router.push("/collaborateur/cv");
   }
 
   function handleNext(): void {
